@@ -42,7 +42,10 @@ def run_bench():
     bench_dir.mkdir(parents=True, exist_ok=True)
 
     token = os.environ.get("GITHUB_TOKEN")
+    target_slug = sys.argv[1] if len(sys.argv) > 1 else None
     project_files = sorted(projects_dir.glob("*.json"))
+    if target_slug:
+        project_files = [p for p in project_files if p.stem == target_slug]
 
     print(f"=== Benchtop Labs Runner: evaluating {len(project_files)} projects ===")
 
