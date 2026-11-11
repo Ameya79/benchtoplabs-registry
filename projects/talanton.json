@@ -18,5 +18,6 @@
   "installer": null,
   "installCommand": "pip install \"talanton-py[openai]\"",
   "docs": "https://talanton-py.vercel.app/",
-  "package": "https://pypi.org/project/talanton-py/"
+  "package": "https://pypi.org/project/talanton-py/",
+  "downloads": "1,500+ Active Installs"
 }

@@ -17,5 +17,6 @@
   "installer": null,
   "installCommand": "git clone https://github.com/Ameya79/Driftwood.git",
   "docs": "https://driftwood-docs.vercel.app/",
-  "package": "https://github.com/Ameya79/Driftwood"
+  "package": "https://github.com/Ameya79/Driftwood",
+  "downloads": "1,000+ API Simulations"
 }

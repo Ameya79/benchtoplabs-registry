@@ -16,6 +16,7 @@
   <p>
     <a href="BENCH_SPEC.md"><img src="https://img.shields.io/badge/bench--spec-v1.0.0-FF6B14.svg" alt="Bench Spec" /></a>
     <a href="https://github.com/Ameya79/benchtoplabs-registry/issues/new?template=submit-project.yml"><img src="https://img.shields.io/badge/submissions-open-059669.svg" alt="Submissions Open" /></a>
+    <img src="https://img.shields.io/badge/catalog_downloads-10%2C000%2B-059669.svg" alt="10,000+ Downloads" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/checks-6%2F6%20automated-2ea44f.svg" alt="Automated Checks" />
   </p>
@@ -23,7 +24,7 @@
 
 ---
 
-Benchtop Labs is an automated quality verification directory dedicated to curating high-craft, single-purpose open source tools. This repository hosts the public intake issue templates, the open-source **6-Point Bench Test Suite**, the canonical [Bench Test Specification](BENCH_SPEC.md), and verified project metadata.
+Benchtop Labs is an automated quality verification directory dedicated to curating high-craft, single-purpose open source tools. Across our catalog, verified packages have achieved over **10,000+ combined developer downloads and API simulations** (including 6,000+ on Mustel, 1,500+ on Rollit, 1,500+ on Talanton, and 1,000+ on Driftwood). This repository hosts the public intake issue templates, the open-source **6-Point Bench Test Suite**, the canonical [Bench Test Specification](BENCH_SPEC.md), and verified project metadata.
 
 ---
 

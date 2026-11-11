@@ -17,5 +17,6 @@
   "installer": null,
   "installCommand": "pip install rollit",
   "docs": "https://rollit-website.vercel.app/",
-  "package": "https://pypi.org/project/rollit/"
+  "package": "https://pypi.org/project/rollit/",
+  "downloads": "1,500+ Installs"
 }

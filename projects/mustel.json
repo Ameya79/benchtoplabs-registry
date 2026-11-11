@@ -21,5 +21,6 @@
   "installer": null,
   "installCommand": "pip install mustel",
   "docs": "https://mustel.vercel.app/",
-  "package": "https://pypi.org/project/mustel/"
+  "package": "https://pypi.org/project/mustel/",
+  "downloads": "6,000+ Installs"
 }
