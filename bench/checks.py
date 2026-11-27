@@ -99,6 +99,20 @@ def check_license(repo, token=None):
     status_code, data = _github_get(f"/repos/{repo}/license", token)
     if status_code == 200 and data and data.get("license"):
         spdx = data["license"].get("spdx_id") or data["license"].get("name")
+        if spdx == "NOASSERTION":
+            lic_content = data.get("content")
+            if lic_content:
+                import base64
+                try:
+                    lic_text = base64.b64decode(lic_content).decode("utf-8", errors="ignore")
+                    if "Apache" in lic_text and "MIT" in lic_text:
+                        spdx = "MIT / Apache-2.0"
+                    elif "MIT" in lic_text:
+                        spdx = "MIT"
+                    elif "Apache" in lic_text:
+                        spdx = "Apache-2.0"
+                except Exception:
+                    pass
         return {"id": "license", "label": "License", "status": "pass", "value": spdx}
     return {"id": "license", "label": "License", "status": "fail", "value": "Missing"}
 
@@ -176,7 +190,7 @@ def _check_installs_pypi(project, token=None):
         return {"id": "installs", "label": "Installs clean", "status": "fail", "value": "Invalid install target"}
 
     # Test install in an ephemeral temp venv
-    with tempfile.TemporaryDirectory() as tmpdir:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
         try:
             subprocess.run([sys.executable, "-m", "venv", tmpdir], check=True, capture_output=True, timeout=30)
             pip_path = os.path.join(tmpdir, "Scripts", "pip") if os.name == "nt" else os.path.join(tmpdir, "bin", "pip")
@@ -208,7 +222,7 @@ def _check_installs_npm(project, token=None):
     latest = npm_data.get("dist-tags", {}).get("latest")
     has_npm = shutil.which("npm") is not None and shutil.which("node") is not None
     if has_npm:
-        with tempfile.TemporaryDirectory() as tmpdir:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             try:
                 npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
                 node_cmd = "node.exe" if os.name == "nt" else "node"
@@ -238,7 +252,7 @@ def _check_installs_cargo(project, token=None):
     max_ver = cargo_data.get("crate", {}).get("max_version", "")
     has_cargo = shutil.which("cargo") is not None
     if has_cargo:
-        with tempfile.TemporaryDirectory() as tmpdir:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             try:
                 cargo_cmd = "cargo.exe" if os.name == "nt" else "cargo"
                 env = os.environ.copy()
@@ -259,7 +273,7 @@ def _check_installs_go(project, token=None):
     status_code, versions = _go_get(module_path)
     has_go = shutil.which("go") is not None
     if has_go:
-        with tempfile.TemporaryDirectory() as tmpdir:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             try:
                 go_cmd = "go.exe" if os.name == "nt" else "go"
                 env = os.environ.copy()

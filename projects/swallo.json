@@ -1,0 +1,22 @@
+{
+  "slug": "swallo",
+  "ecosystem": "pypi",
+  "name": "swallo",
+  "line": "Zero-network, local-first context handoff tool for multi-agent LLM workflows with interactive human approval",
+  "logo": "/projects/swallo.png",
+  "website": "https://github.com/raunaknayak12/swallo",
+  "authors": [
+    {
+      "name": "Raunak Nayak",
+      "github": "https://github.com/raunaknayak12"
+    }
+  ],
+  "repo": "raunaknayak12/swallo",
+  "packageName": "swallo",
+  "pypi": "swallo",
+  "module": "swallo",
+  "installer": null,
+  "installCommand": "pip install swallo",
+  "docs": "https://github.com/raunaknayak12/swallo",
+  "package": "https://pypi.org/project/swallo/"
+}

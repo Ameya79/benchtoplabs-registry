@@ -1,0 +1,52 @@
+{
+  "slug": "swallo",
+  "checkedAt": "2026-11-27T14:51:15.502080+00:00",
+  "benchVersion": 1,
+  "checks": [
+    {
+      "id": "readme",
+      "label": "README",
+      "status": "pass",
+      "value": "Present"
+    },
+    {
+      "id": "license",
+      "label": "License",
+      "status": "pass",
+      "value": "MIT / Apache-2.0"
+    },
+    {
+      "id": "release",
+      "label": "Tagged release",
+      "status": "pass",
+      "value": "v0.1.4"
+    },
+    {
+      "id": "activity",
+      "label": "Last commit",
+      "status": "pass",
+      "value": "5d ago"
+    },
+    {
+      "id": "installs",
+      "label": "Installs clean",
+      "status": "pass",
+      "value": "pip install & import ok"
+    },
+    {
+      "id": "tests",
+      "label": "Tests pass",
+      "status": "pass",
+      "value": "Green"
+    }
+  ],
+  "info": {
+    "version": "0.1.4",
+    "releaseDate": "2026-11-15",
+    "size": "156.8 KB",
+    "dependencies": 1,
+    "lastCommit": "2026-11-22"
+  },
+  "passed": 6,
+  "total": 6
+}
