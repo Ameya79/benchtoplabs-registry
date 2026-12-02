@@ -435,6 +435,15 @@ def get_project_info(project, token=None):
             if matched:
                 byte_size = matched[0].get("size", 0)
                 size = f"{byte_size / (1024 * 1024):.1f} MB"
+    elif ecosystem == "other":
+        status_code, rel = _github_get(f"/repos/{repo}/releases/latest", token)
+        if status_code == 200 and rel:
+            version = rel.get("tag_name", "").lstrip("v") or version
+            release_date = rel.get("published_at", "").split("T")[0] or release_date
+        else:
+            status_code_t, tags = _github_get(f"/repos/{repo}/tags?per_page=1", token)
+            if status_code_t == 200 and isinstance(tags, list) and len(tags) > 0:
+                version = tags[0].get("name", "").lstrip("v") or version
 
     return {
         "version": version,
